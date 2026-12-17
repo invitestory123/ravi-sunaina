@@ -2,10 +2,10 @@
   function refine() {
     document.querySelectorAll('.mithril-v3-surface').forEach(section => {
       const image = part => section.querySelector(`img[src*="${part}"]`);
-      if (image('portrait-v2')) section.classList.add('mithril-v4-media', 'mithril-v4-portrait');
+      if (image('portrait-art') || image('portrait-v2')) section.classList.add('mithril-v4-media', 'mithril-v4-portrait');
       if (image('interlude-v2') || image('footer-cover-v2')) section.classList.add('mithril-v4-media');
       if (image('venue-v2')) section.classList.add('mithril-v4-venue');
-      if (image('dresscode-v2')) section.classList.add('mithril-v4-fashion');
+      if (image('dresscode-art') || image('dresscode-v2')) section.classList.add('mithril-v4-fashion');
       if (section.querySelector('form')) section.classList.add('mithril-v4-form');
     });
     document.querySelectorAll('.mithril-v4-fashion span[style]').forEach(swatch => {

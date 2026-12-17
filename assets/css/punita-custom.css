@@ -172,3 +172,77 @@
     padding: 1.65rem 1.15rem 1.5rem;
   }
 }
+
+/* Illustrated & Animated Images (replacing personal photos) */
+@keyframes vr-ken-burns {
+  0%   { transform: scale(1) translateY(0px); }
+  50%  { transform: scale(1.06) translateY(-4px); }
+  100% { transform: scale(1) translateY(0px); }
+}
+
+@keyframes vr-gentle-float {
+  0%   { transform: translateY(0px) scale(1); }
+  50%  { transform: translateY(-6px) scale(1.015); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+@keyframes vr-halo-pulse {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.025); }
+}
+
+@keyframes vr-key-sway {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(-5px) rotate(-1.6deg); }
+}
+
+.mithril-v4-portrait img[src*='portrait-art'] {
+  border-radius: 9rem 9rem .5rem .5rem;
+  object-position: center 22%;
+  box-shadow: 0 18px 40px -24px rgba(80,65,46,.38);
+  animation: vr-gentle-float 10s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mithril-v4-portrait > div[data-g] > span {
+  border-radius: 9rem 9rem .5rem .5rem;
+  animation: vr-halo-pulse 6s ease-in-out infinite;
+}
+
+img[src*='interlude-v2'] {
+  animation: vr-gentle-float 10s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mithril-v4-venue img[src*='venue-v2'] {
+  border-radius: .35rem;
+  animation: vr-gentle-float 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mithril-v4-fashion img[src*='dresscode-art'] {
+  width: min(92%, 32rem);
+  height: auto;
+  margin-top: 1rem;
+  margin-inline: auto;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 5px 6px rgba(101,76,48,.05));
+  animation: vr-gentle-float 9.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+img[src*='key-v2'] {
+  animation: vr-key-sway 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mithril-v4-portrait img[src*='portrait-art'],
+  .mithril-v4-portrait > div[data-g] > span,
+  img[src*='interlude-v2'],
+  .mithril-v4-venue img[src*='venue-v2'],
+  .mithril-v4-fashion img[src*='dresscode-art'],
+  img[src*='key-v2'] {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,174 @@
+/* Custom refinements for Ravi Mahey & Sunaina wedding invitation in the Mithril / Aabha aesthetic. */
+
+.vr-invocation {
+  font-family: var(--ff-cinzel);
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #806035;
+  margin-bottom: 0.45rem;
+}
+
+.vr-blessing {
+  font-family: var(--ff-cormorant);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: #654C30;
+  margin-bottom: 1.35rem;
+}
+
+.vr-with-word {
+  display: block;
+  margin: 0.15rem auto;
+  font-family: var(--ff-cormorant);
+  font-style: italic;
+  font-size: 1.15rem;
+  letter-spacing: 0.16em;
+  color: #8a6a46;
+}
+
+.vr-invitation-names {
+  margin: 0.75rem 0;
+  display: block;
+  font-family: var(--ff-new-icon);
+  letter-spacing: 0.06em;
+  color: #9C7A3C;
+  font-size: clamp(1.85rem, 6vw, 2.55rem);
+  line-height: 1.2;
+}
+
+/* Programme / Multi-event timeline cards */
+.vr-programme-list {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  width: 100%;
+}
+
+.mithril-v4-venue.is-bloomed article.vr-programme-list,
+.mithril-v4-venue article.vr-programme-list {
+  transform: none;
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+.vr-event-card {
+  width: 100%;
+  max-width: 26rem;
+  padding: 2rem 1.5rem 1.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(201, 175, 142, 0.55);
+  background: linear-gradient(180deg, rgba(253, 250, 244, 0.88) 0%, rgba(245, 240, 232, 0.72) 100%);
+  box-shadow: 0 12px 32px -20px rgba(101, 76, 48, 0.28);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vr-event-date {
+  font-family: var(--ff-cinzel);
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #80633E;
+  margin-bottom: 0.55rem;
+}
+
+.vr-event-title {
+  font-family: var(--ff-pinyon);
+  font-size: clamp(1.85rem, 6vw, 2.25rem);
+  line-height: 1.25;
+  color: #806035;
+  margin: 0;
+}
+
+.vr-event-time {
+  margin-top: 0.85rem;
+  font-family: var(--ff-cinzel);
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  color: #77572F;
+}
+
+.vr-event-venue {
+  margin-top: 0.45rem;
+  font-family: var(--ff-cormorant);
+  font-size: 1.22rem;
+  line-height: 1.45;
+  color: #654C30;
+  font-weight: 500;
+}
+
+.vr-event-address {
+  margin-top: 0.15rem;
+  font-family: var(--ff-cormorant);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #6D502E;
+}
+
+/* R.S.V.P. & Compliments section */
+.vr-rsvp-section {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 1rem;
+  text-align: center;
+}
+
+.vr-rsvp-card {
+  margin: 1.75rem auto 0;
+  max-width: 28rem;
+  padding: 2rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(201, 175, 142, 0.55);
+  background: rgba(253, 250, 244, 0.72);
+  box-shadow: 0 12px 32px -22px rgba(101, 76, 48, 0.25);
+}
+
+.vr-rsvp-families {
+  font-family: var(--ff-cormorant);
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: #654C30;
+}
+
+.vr-phone-row {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.vr-compliments {
+  margin-top: 1.85rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(201, 175, 142, 0.45);
+}
+
+.vr-compliments-label {
+  font-family: var(--ff-cinzel);
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #80633E;
+}
+
+.vr-compliments-text {
+  margin-top: 0.35rem;
+  font-family: var(--ff-cormorant);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #654C30;
+}
+
+@media (max-width: 480px) {
+  .vr-event-card {
+    padding: 1.65rem 1.15rem 1.5rem;
+  }
+}

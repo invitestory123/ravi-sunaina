@@ -154,7 +154,8 @@ window.VERONA_CONFIG = {
       { "src": "./assets/images/moment-2.jpg", "caption": "Golden Hour Promise" },
       { "src": "./assets/images/moment-3.jpg", "caption": "Drawn Together" },
       { "src": "./assets/images/moment-4.jpg", "caption": "Hand in Hand" },
-      { "src": "./assets/images/moment-5.jpg", "caption": "Forever & Always" }
+      { "src": "./assets/images/moment-5.jpg", "caption": "Forever & Always" },
+      { "src": "./assets/images/moment-6.jpg", "caption": "Royal Celebration" }
     ]
   },
   "rsvpInfo": {

@@ -257,7 +257,7 @@
       <div id="musicWrap" class="absolute right-5 top-5 z-[1000] transition-opacity duration-700 sm:right-8 sm:top-7 pointer-events-none opacity-0">
         <button id="musicBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#c9af8e]/60 bg-[#fdfaf4]/50 text-[#8b7355] backdrop-blur-[6px] transition-colors duration-500 hover:border-[#c9af8e] hover:text-[#7c5d3b] sm:h-10 sm:w-10"></button>
       </div>
-      <audio id="music" src="${esc(CFG.music.src)}" loop preload="none"></audio>
+      <audio id="music" src="${esc(CFG.music.src)}" preload="none"></audio>
       ${CFG.music.youtubeId ? '<div aria-hidden="true" style="position:fixed;bottom:0;right:0;width:200px;height:113px;opacity:0.001;pointer-events:none;z-index:-1;overflow:hidden"><div id="ytMusicPlayer"></div></div>' : ''}
       <div class="relative z-10">
         ${renderHero()}
@@ -436,8 +436,7 @@
           controls: 0,
           disablekb: 1,
           fs: 0,
-          loop: 1,
-          playlist: ytId,
+          loop: 0,
           modestbranding: 1,
           playsinline: 1,
           rel: 0,
@@ -457,12 +456,9 @@
               ytPlaying = false;
               syncMusicBtn();
             } else if (e.data === window.YT.PlayerState.ENDED) {
-              if (wantMusic && !userPaused) {
-                try { ytPlayer.playVideo(); } catch {}
-              } else {
-                ytPlaying = false;
-                syncMusicBtn();
-              }
+              wantMusic = false;
+              ytPlaying = false;
+              syncMusicBtn();
             }
           },
           onError: () => {
@@ -492,6 +488,7 @@
 
   musicEl.addEventListener('play', syncMusicBtn);
   musicEl.addEventListener('pause', syncMusicBtn);
+  musicEl.addEventListener('ended', syncMusicBtn);
   musicBtn.addEventListener('click', () => (isMusicPlaying() ? pauseMusic() : playMusic(false)));
   syncMusicBtn();
 

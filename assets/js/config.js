@@ -189,7 +189,7 @@ window.VERONA_CONFIG = {
     "heroVideo": "./assets/video/hero.mp4",
     "heroPoster": "./assets/images/hero-poster-playback-v4.jpg",
     "interlude": "./assets/images/interlude-v2.webp",
-    "portrait": "./assets/images/portrait-v2.webp",
+    "portrait": "./assets/images/portrait-art.jpg",
     "crystals": "./assets/images/crystals-v2.webp",
     "divider": "./assets/images/divider-v2.webp",
     "peacock": "./assets/images/peacock-motif.jpg",

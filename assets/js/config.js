@@ -150,10 +150,11 @@ window.VERONA_CONFIG = {
     "heading": "Our Moments",
     "note": "A glimpse of our journey together",
     "photos": [
-      { "src": "./assets/images/portrait-art.jpg", "caption": "Together Forever" },
-      { "src": "./assets/images/opening-poster-v3.webp", "caption": "A Promise Sealed" },
-      { "src": "./assets/images/hero-poster-playback-v4.jpg", "caption": "Beneath the Royal Arch" },
-      { "src": "./assets/images/footer-cover-v2.webp", "caption": "Our New Chapter" }
+      { "src": "./assets/images/moment-1.jpg", "caption": "Under the Royal Arch" },
+      { "src": "./assets/images/moment-2.jpg", "caption": "Golden Hour Promise" },
+      { "src": "./assets/images/moment-3.jpg", "caption": "Drawn Together" },
+      { "src": "./assets/images/moment-4.jpg", "caption": "Hand in Hand" },
+      { "src": "./assets/images/moment-5.jpg", "caption": "Forever & Always" }
     ]
   },
   "rsvpInfo": {
@@ -187,7 +188,7 @@ window.VERONA_CONFIG = {
     "heroVideo": "./assets/video/hero.mp4",
     "heroPoster": "./assets/images/hero-poster-playback-v4.jpg",
     "interlude": "./assets/images/interlude-v2.webp",
-    "portrait": "./assets/images/portrait-art.jpg",
+    "portrait": "./assets/images/moment-1.jpg",
     "crystals": "./assets/images/crystals-v2.webp",
     "divider": "./assets/images/divider-v2.webp",
     "peacock": "./assets/images/peacock-motif.jpg",

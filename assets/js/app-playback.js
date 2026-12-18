@@ -258,6 +258,7 @@
         <button id="musicBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#c9af8e]/60 bg-[#fdfaf4]/50 text-[#8b7355] backdrop-blur-[6px] transition-colors duration-500 hover:border-[#c9af8e] hover:text-[#7c5d3b] sm:h-10 sm:w-10"></button>
       </div>
       <audio id="music" src="${esc(CFG.music.src)}" loop preload="none"></audio>
+      ${CFG.music.youtubeId ? '<div aria-hidden="true" style="position:fixed;bottom:0;right:0;width:200px;height:113px;opacity:0.001;pointer-events:none;z-index:-1;overflow:hidden"><div id="ytMusicPlayer"></div></div>' : ''}
       <div class="relative z-10">
         ${renderHero()}
         <div id="sections"></div>
@@ -359,16 +360,139 @@
     }
   }
 
-  // Music toggle
+  // Music controller (YouTube IFrame API primary with local MP3 fallback)
   const musicEl = qs('#music');
   const musicBtn = qs('#musicBtn');
+  const ytId = CFG.music.youtubeId || '';
+  let ytPlayer = null;
+  let ytReady = false;
+  let ytPlaying = false;
+  let ytFailed = !ytId || window.location.protocol === 'file:';
+  let wantMusic = false;
+  let userPaused = false;
+
+  const isMusicPlaying = () => (!ytFailed && ytReady ? ytPlaying : !musicEl.paused);
+
   const syncMusicBtn = () => {
-    musicBtn.innerHTML = musicEl.paused ? ICON_SPEAKER_ON : ICON_SPEAKER_OFF;
-    musicBtn.setAttribute('aria-label', musicEl.paused ? CFG.music.playAria : CFG.music.pauseAria);
+    const playing = isMusicPlaying();
+    musicBtn.innerHTML = playing ? ICON_SPEAKER_ON : ICON_SPEAKER_OFF;
+    musicBtn.setAttribute('aria-label', playing ? CFG.music.pauseAria : CFG.music.playAria);
   };
+
+  const playMusic = (restart = false) => {
+    wantMusic = true;
+    userPaused = false;
+    if (!ytFailed && ytPlayer && ytReady) {
+      try {
+        if (restart) ytPlayer.seekTo(0, true);
+        ytPlayer.unMute();
+        ytPlayer.setVolume(70);
+        ytPlayer.playVideo();
+        return;
+      } catch {}
+    }
+    if (ytFailed) {
+      musicEl.volume = 0.5;
+      musicEl.play().catch(() => {});
+    }
+  };
+
+  const pauseMusic = () => {
+    wantMusic = false;
+    userPaused = true;
+    if (!ytFailed && ytPlayer && ytReady) {
+      try { ytPlayer.pauseVideo(); } catch {}
+      ytPlaying = false;
+      syncMusicBtn();
+    }
+    musicEl.pause();
+  };
+
+  const primeMusic = () => {
+    if (!ytFailed && ytPlayer && ytReady) {
+      try {
+        ytPlayer.mute();
+        ytPlayer.playVideo();
+      } catch {}
+      return;
+    }
+    if (ytFailed) {
+      musicEl.play().then(() => { musicEl.pause(); musicEl.currentTime = 0; }).catch(() => {});
+    }
+  };
+
+  if (!ytFailed && ytId) {
+    const prevReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof prevReady === 'function') prevReady();
+      if (!window.YT || !window.YT.Player || !qs('#ytMusicPlayer')) return;
+      const origin = window.location.origin && window.location.origin !== 'null' ? window.location.origin : undefined;
+      ytPlayer = new window.YT.Player('ytMusicPlayer', {
+        width: '200',
+        height: '113',
+        videoId: ytId,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          loop: 1,
+          playlist: ytId,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0,
+          ...(origin ? { origin } : {})
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+            if (wantMusic && !userPaused) playMusic(true);
+          },
+          onStateChange: e => {
+            if (!window.YT || !window.YT.PlayerState) return;
+            if (e.data === window.YT.PlayerState.PLAYING) {
+              ytPlaying = true;
+              syncMusicBtn();
+            } else if (e.data === window.YT.PlayerState.PAUSED) {
+              ytPlaying = false;
+              syncMusicBtn();
+            } else if (e.data === window.YT.PlayerState.ENDED) {
+              if (wantMusic && !userPaused) {
+                try { ytPlayer.playVideo(); } catch {}
+              } else {
+                ytPlaying = false;
+                syncMusicBtn();
+              }
+            }
+          },
+          onError: () => {
+            ytFailed = true;
+            ytPlaying = false;
+            if (wantMusic && !userPaused) {
+              musicEl.volume = 0.5;
+              musicEl.play().catch(() => {});
+            }
+            syncMusicBtn();
+          }
+        }
+      });
+    };
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.async = true;
+    tag.onerror = () => {
+      ytFailed = true;
+      if (wantMusic && !userPaused) {
+        musicEl.volume = 0.5;
+        musicEl.play().catch(() => {});
+      }
+    };
+    document.head.appendChild(tag);
+  }
+
   musicEl.addEventListener('play', syncMusicBtn);
   musicEl.addEventListener('pause', syncMusicBtn);
-  musicBtn.addEventListener('click', () => (musicEl.paused ? musicEl.play().catch(() => {}) : musicEl.pause()));
+  musicBtn.addEventListener('click', () => (isMusicPlaying() ? pauseMusic() : playMusic(false)));
   syncMusicBtn();
 
   // Cover & Hero video stage sizing + unlock transition
@@ -431,8 +555,7 @@
           else requestAnimationFrame(() => requestAnimationFrame(showDecoded));
         }, { once: true });
       }
-      musicEl.volume = 0.5;
-      musicEl.play().catch(() => {});
+      playMusic(true);
       window.scrollTo(0, 0);
       coverEl.style.opacity = '0';
       coverEl.style.transform = 'none';
@@ -475,7 +598,7 @@
     lockVideo._openingWatchdog = setTimeout(finishUnlock, Math.max(9000, (dur + 4) * 1000));
     lockVideo.play().catch(finishUnlock);
     heroVideo.preload = 'auto';
-    musicEl.play().then(() => { musicEl.pause(); musicEl.currentTime = 0; }).catch(() => {});
+    primeMusic();
   }
 
   coverEl.addEventListener('click', startOpening);

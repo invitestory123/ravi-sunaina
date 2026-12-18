@@ -164,6 +164,7 @@ window.VERONA_CONFIG = {
     "date": "06 – 09 · 02 · 2027"
   },
   "music": {
+    "youtubeId": "8mYeTuzBQr4",
     "src": "./assets/audio/music.mp3",
     "playAria": "Play background music",
     "pauseAria": "Pause background music"

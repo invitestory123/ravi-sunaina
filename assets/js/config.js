@@ -1,7 +1,7 @@
 window.VERONA_CONFIG = {
   "meta": {
     "title": "Ravi Mahey & Sunaina — Wedding Invitation · Aabha",
-    "description": "Jai Bawa Ji · With the Divine Blessing of Our Guruji, you are warmly invited to the wedding of Ravi Mahey & Sunaina · 6–9 February 2027, Jalandhar."
+    "description": "Jai Bawa Ji · Pyare Guru Ji · With the Divine Blessing of Our Guruji, you are warmly invited to the wedding of Ravi Mahey & Sunaina · 6–9 February 2027, Jalandhar."
   },
   "sections": [
     "invitation",
@@ -10,7 +10,7 @@ window.VERONA_CONFIG = {
     "countdown",
     "interlude",
     "celebration",
-    "dressCode",
+    "peacock",
     "rsvpInfo",
     "closing"
   ],
@@ -24,7 +24,8 @@ window.VERONA_CONFIG = {
   },
   "invitation": {
     "invocation": "Jai Bawa Ji  ॐ  Jai Bawa Ji",
-    "blessing": "🙏🏼 With the Divine Blessing of Our Guruji 🙏🏼",
+    "guruji": "🙏🏼 Pyare Guru Ji 🙏🏼",
+    "blessing": "With the Divine Blessing of Our Guruji",
     "lines": [
       {
         "kind": "body",
@@ -84,11 +85,12 @@ window.VERONA_CONFIG = {
     "events": [
       {
         "date": "Saturday, 6 Feb 2027",
-        "label": "Bawa Balak Nath Ji Chownki 🙏🏼",
+        "label": "Bawa Balak Nath Ji Chonkee 🙏🏼",
         "time": "11:00 AM",
         "venue": "At Their Residence",
-        "address": "Near Prithvi's Planet, Jalandhar",
-        "mapHref": "https://www.google.com/maps/search/?api=1&query=Near%20Prithvi%27s%20Planet%2C%20Jalandhar%2C%20Punjab",
+        "address": "H.No. 1024, Bootan Mandi, Jalandhar",
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=H.No.%201024%2C%20Bootan%20Mandi%2C%20Jalandhar%2C%20Punjab",
+        "image": "./assets/images/event-chonkee.jpg",
         "startIso": "2027-02-06T11:00:00+05:30",
         "endIso": "2027-02-06T14:00:00+05:30"
       },
@@ -97,8 +99,9 @@ window.VERONA_CONFIG = {
         "label": "Haldi",
         "time": "11:00 AM",
         "venue": "At Their Residence",
-        "address": "Near Prithvi's Planet, Jalandhar",
-        "mapHref": "https://www.google.com/maps/search/?api=1&query=Near%20Prithvi%27s%20Planet%2C%20Jalandhar%2C%20Punjab",
+        "address": "H.No. 1024, Bootan Mandi, Jalandhar",
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=H.No.%201024%2C%20Bootan%20Mandi%2C%20Jalandhar%2C%20Punjab",
+        "image": "./assets/images/event-haldi.jpg",
         "startIso": "2027-02-07T11:00:00+05:30",
         "endIso": "2027-02-07T13:30:00+05:30"
       },
@@ -107,8 +110,9 @@ window.VERONA_CONFIG = {
         "label": "Mehndi",
         "time": "07:00 PM",
         "venue": "At Their Residence",
-        "address": "Near Prithvi's Planet, Jalandhar",
-        "mapHref": "https://www.google.com/maps/search/?api=1&query=Near%20Prithvi%27s%20Planet%2C%20Jalandhar%2C%20Punjab",
+        "address": "H.No. 1024, Bootan Mandi, Jalandhar",
+        "mapHref": "https://www.google.com/maps/search/?api=1&query=H.No.%201024%2C%20Bootan%20Mandi%2C%20Jalandhar%2C%20Punjab",
+        "image": "./assets/images/event-mehndi.jpg",
         "startIso": "2027-02-07T19:00:00+05:30",
         "endIso": "2027-02-07T22:30:00+05:30"
       },
@@ -119,6 +123,7 @@ window.VERONA_CONFIG = {
         "venue": "At Their Residence",
         "address": "Near Prithvi's Planet, Jalandhar",
         "mapHref": "https://www.google.com/maps/search/?api=1&query=Near%20Prithvi%27s%20Planet%2C%20Jalandhar%2C%20Punjab",
+        "image": "./assets/images/event-jaggo.jpg",
         "startIso": "2027-02-08T20:00:00+05:30",
         "endIso": "2027-02-08T23:30:00+05:30"
       },
@@ -129,23 +134,15 @@ window.VERONA_CONFIG = {
         "venue": "Lilly Farms",
         "address": "Vill. Gohir, Near Nakodar, Jalandhar",
         "mapHref": "https://www.google.com/maps/search/?api=1&query=Lilly%20Farms%2C%20Vill%20Gohir%2C%20Near%20Nakodar%2C%20Jalandhar%2C%20Punjab",
+        "image": "./assets/images/event-barat.jpg",
         "startIso": "2027-02-09T09:00:00+05:30",
         "endIso": "2027-02-09T16:00:00+05:30"
       }
     ]
   },
-  "dressCode": {
-    "heading": "Dress code",
-    "notes": [
-      "We kindly ask you to\nwear elegant attire",
-      "in the colours of the palette below."
-    ],
-    "swatches": [
-      "#e8d6be",
-      "#d3b896",
-      "#a6ada1",
-      "#5e6a5c"
-    ]
+  "peacock": {
+    "caption": "With grace, devotion, and boundless joy",
+    "image": "./assets/images/peacock-motif.jpg"
   },
   "rsvpInfo": {
     "heading": "R.S.V.P.",
@@ -160,7 +157,7 @@ window.VERONA_CONFIG = {
   "closing": {
     "script": {
       "lang": "en",
-      "text": "Jai Bawa Ji · With the Divine Blessing of Our Guruji"
+      "text": "Jai Bawa Ji · Pyare Guru Ji · With the Divine Blessing of Our Guruji"
     },
     "line": "We look forward to celebrating with you.",
     "date": "06 – 09 · 02 · 2027"
@@ -179,7 +176,7 @@ window.VERONA_CONFIG = {
     "portrait": "./assets/images/portrait-art.jpg",
     "crystals": "./assets/images/crystals-v2.webp",
     "divider": "./assets/images/divider-v2.webp",
-    "dressCode": "./assets/images/dresscode-art.jpg",
+    "peacock": "./assets/images/peacock-motif.jpg",
     "closingCover": "./assets/images/footer-cover-v2.webp",
     "closingKey": "./assets/images/key-v2.webp"
   }

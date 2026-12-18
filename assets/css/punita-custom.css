@@ -9,6 +9,15 @@
   margin-bottom: 0.45rem;
 }
 
+.vr-guruji {
+  font-family: var(--ff-cinzel);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9C7A3C;
+  margin-bottom: 0.35rem;
+}
+
 .vr-blessing {
   font-family: var(--ff-cormorant);
   font-style: italic;
@@ -220,15 +229,55 @@ img[src*='interlude-v2'] {
   will-change: transform;
 }
 
-.mithril-v4-fashion img[src*='dresscode-art'] {
-  width: min(92%, 32rem);
+/* Event Card Illustrations */
+.vr-event-art-wrap {
+  width: min(11.5rem, 62%);
+  margin: 0 auto 0.85rem;
+  display: flex;
+  justify-content: center;
+}
+
+.vr-event-art {
+  width: 100%;
   height: auto;
-  margin-top: 1rem;
-  margin-inline: auto;
+  display: block;
   mix-blend-mode: multiply;
-  filter: drop-shadow(0 5px 6px rgba(101,76,48,.05));
+  border-radius: 0.5rem;
+  animation: vr-gentle-float 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Peacock Jodi & Jhoomar Section */
+.vr-peacock-section {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.75rem 1.5rem 0.5rem;
+  text-align: center;
+}
+
+.vr-peacock-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vr-peacock-img {
+  width: min(92%, 25rem);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  mix-blend-mode: multiply;
   animation: vr-gentle-float 9.5s ease-in-out infinite;
   will-change: transform;
+}
+
+.vr-peacock-caption {
+  margin-top: 0.75rem;
+  font-family: var(--ff-cormorant);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: #6D502E;
 }
 
 img[src*='key-v2'] {
@@ -241,7 +290,8 @@ img[src*='key-v2'] {
   .mithril-v4-portrait > div[data-g] > span,
   img[src*='interlude-v2'],
   .mithril-v4-venue img[src*='venue-v2'],
-  .mithril-v4-fashion img[src*='dresscode-art'],
+  .vr-event-art,
+  .vr-peacock-img,
   img[src*='key-v2'] {
     animation: none !important;
   }

@@ -80,6 +80,9 @@
       const invocationHtml = inv.invocation
         ? `<span${dv('E')} class="vr-invocation block">${esc(inv.invocation)}</span>`
         : '';
+      const gurujiHtml = inv.guruji
+        ? `<span${dv('E')} class="vr-guruji block">${esc(inv.guruji)}</span>`
+        : '';
       const blessingHtml = inv.blessing
         ? `<span${dv('E')} class="vr-blessing block">${esc(inv.blessing)}</span>`
         : '';
@@ -94,7 +97,7 @@
       <section class="mx-auto w-full max-w-[52rem] px-6 pt-8 sm:px-10 sm:pt-20">
         <div${dg(0.14)} class="flex justify-center sm:mt-8">
           <div class="max-w-[34rem] px-2 text-center font-cormorant text-[1.28rem] leading-[1.45] text-[#8b7355] sm:text-[1.3rem] sm:leading-[1.9]">
-            ${invocationHtml}${blessingHtml}${linesHtml}
+            ${invocationHtml}${gurujiHtml}${blessingHtml}${linesHtml}
           </div>
         </div>
       </section>`;
@@ -165,6 +168,7 @@
 
       const eventsHtml = cel.events.map(ev => `
         <div${dg(0.08, 0.05, 0.1)} class="vr-event-card mithril-v3-card">
+          ${ev.image ? `<div${dv('F')} class="vr-event-art-wrap"><img src="${esc(ev.image)}" alt="${esc(ev.label.replace(/\s*🙏🏼/g, ''))}" loading="lazy" decoding="async" class="vr-event-art" /></div>` : ''}
           ${ev.date ? `<p${dv('E')} class="vr-event-date">${esc(ev.date)}</p>` : ''}
           <h3${dv('P')} class="vr-event-title">${esc(ev.label)}</h3>
           ${renderDivider('tiny')}
@@ -186,28 +190,16 @@
       </section>`;
     },
 
-    dressCode() {
-      const d = CFG.dressCode;
-      const shadow = 'text-shadow:0 1px 14px rgba(255,252,246,0.95), 0 0 30px rgba(255,252,246,0.75)';
-      const notesHtml = d.notes.map(n =>
-        `<p${dv('E')} class="whitespace-pre-line font-cormorant text-[1.05rem] leading-[1.4] text-[#8b7355] sm:text-[1.05rem]" style="text-shadow:0 1px 12px rgba(255,252,246,0.9)">${esc(n)}</p>`
-      ).join('');
-      const swatchesHtml = d.swatches.map(hex =>
-        `<span${dv('R')} class="block h-8 w-8 rounded-full shadow-[0_2px_8px_rgba(138,106,70,0.22)] ring-1 ring-[#fdfaf4]/70 sm:h-11 sm:w-11" aria-hidden="true"><i class="block h-full w-full rounded-full" style="background-color:${esc(hex)}"></i></span>`
-      ).join('');
-
+    peacock() {
+      const pk = CFG.peacock;
+      if (!pk) return '';
       return `
-      <section class="relative mt-4 w-full overflow-hidden sm:mt-16">
-        <div class="relative z-10 flex flex-col items-center justify-start px-6 pt-10 text-center">
-          ${renderHeading(d.heading, shadow)}
-          <div${dg(0.14, 0.16)} class="mt-3 flex max-w-[15rem] flex-col gap-[0.15rem] sm:mt-4">
-            ${notesHtml}
-          </div>
-          <div${dg(0.09, 0.22)} class="mt-7 flex items-center justify-center gap-4 sm:mt-9 sm:gap-6">
-            ${swatchesHtml}
-          </div>
+      <section class="vr-peacock-section">
+        <div${dg(0.14, 0.06, 0.15)} class="vr-peacock-wrap">
+          <img${dv('F')} src="${esc(pk.image || MEDIA.peacock)}" alt="Royal Peacock Jodi &amp; Jhoomar Crest" loading="lazy" decoding="async" class="vr-peacock-img" />
+          ${pk.caption ? `<p${dv('E')} class="vr-peacock-caption">${esc(pk.caption)}</p>` : ''}
+          ${renderDivider('tiny')}
         </div>
-        <img src="${esc(MEDIA.dressCode)}" alt="" aria-hidden="true" class="vr-dress-mask vr-dress-img pointer-events-none relative mx-auto block h-auto w-full max-w-[40rem] select-none" />
       </section>`;
     },
 

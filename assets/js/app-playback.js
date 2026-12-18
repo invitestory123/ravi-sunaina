@@ -204,6 +204,27 @@
       </section>`;
     },
 
+    gallery() {
+      const g = CFG.gallery;
+      if (!g || !Array.isArray(g.photos) || !g.photos.length) return '';
+      const cardsHtml = g.photos.map((photo, idx) => `
+        <button type="button"${dv('F')} data-gallery-idx="${idx}" class="vr-gallery-card mithril-v3-card" aria-label="${esc(photo.caption || `Moment ${idx + 1}`)}">
+          <span class="vr-gallery-frame">
+            <img src="${esc(photo.src)}" alt="${esc(photo.caption || `Wedding moment ${idx + 1}`)}" loading="lazy" decoding="async" class="vr-gallery-img" />
+          </span>
+          ${photo.caption ? `<span class="vr-gallery-caption">${esc(photo.caption)}</span>` : ''}
+        </button>`).join('');
+
+      return `
+      <section data-section="gallery" class="vr-gallery-section">
+        ${renderHeading(g.heading || 'Our Moments')}
+        ${g.note ? `<p${dv('E')} class="vr-gallery-note">${esc(g.note)}</p>` : ''}
+        <div${dg(0.1, 0.06, 0.1)} class="vr-gallery-grid">
+          ${cardsHtml}
+        </div>
+      </section>`;
+    },
+
     rsvpInfo() {
       const r = CFG.rsvpInfo;
       if (!r) return '';
@@ -357,6 +378,48 @@
       };
       tick();
       setInterval(tick, 1000);
+    }
+
+    const galleryBtns = qsa('[data-gallery-idx]', container);
+    if (galleryBtns.length && CFG.gallery && Array.isArray(CFG.gallery.photos)) {
+      const openLightbox = photo => {
+        let lb = qs('#vrLightbox');
+        if (!lb) {
+          lb = document.createElement('div');
+          lb.id = 'vrLightbox';
+          lb.className = 'vr-lightbox';
+          lb.setAttribute('role', 'dialog');
+          lb.setAttribute('aria-modal', 'true');
+          lb.innerHTML = `
+            <div class="vr-lightbox-inner">
+              <button type="button" class="vr-lightbox-close" aria-label="Close photo">&times;</button>
+              <img class="vr-lightbox-img" alt="" />
+              <p class="vr-lightbox-caption"></p>
+            </div>`;
+          document.body.appendChild(lb);
+          const close = () => lb.classList.remove('is-open');
+          lb.addEventListener('click', e => {
+            if (e.target === lb || e.target.closest('.vr-lightbox-close')) close();
+          });
+          document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && lb.classList.contains('is-open')) close();
+          });
+        }
+        const img = qs('.vr-lightbox-img', lb);
+        const cap = qs('.vr-lightbox-caption', lb);
+        img.src = photo.src;
+        img.alt = photo.caption || 'Wedding moment';
+        cap.textContent = photo.caption || '';
+        cap.style.display = photo.caption ? 'block' : 'none';
+        lb.classList.add('is-open');
+      };
+
+      galleryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = CFG.gallery.photos[Number(btn.dataset.galleryIdx)];
+          if (item) openLightbox(item);
+        });
+      });
     }
   }
 

@@ -11,6 +11,7 @@ window.VERONA_CONFIG = {
     "interlude",
     "celebration",
     "peacock",
+    "gallery",
     "rsvpInfo",
     "closing"
   ],
@@ -144,6 +145,16 @@ window.VERONA_CONFIG = {
   "peacock": {
     "caption": "With grace, devotion, and boundless joy",
     "image": "./assets/images/peacock-motif.jpg"
+  },
+  "gallery": {
+    "heading": "Our Moments",
+    "note": "A glimpse of our journey together",
+    "photos": [
+      { "src": "./assets/images/portrait-art.jpg", "caption": "Together Forever" },
+      { "src": "./assets/images/opening-poster-v3.webp", "caption": "A Promise Sealed" },
+      { "src": "./assets/images/hero-poster-playback-v4.jpg", "caption": "Beneath the Royal Arch" },
+      { "src": "./assets/images/footer-cover-v2.webp", "caption": "Our New Chapter" }
+    ]
   },
   "rsvpInfo": {
     "heading": "R.S.V.P.",

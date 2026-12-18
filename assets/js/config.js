@@ -170,7 +170,7 @@ window.VERONA_CONFIG = {
   "closing": {
     "script": {
       "lang": "en",
-      "text": "Our Guru Ji 🙏🏼"
+      "text": "With hearts full of gratitude and joy, we warmly invite you to bless Ravi & Sunaina as they begin their forever together. Your presence and good wishes will make our celebration truly unforgettable."
     },
     "line": "We look forward to celebrating with you.",
     "date": "06 – 09 · 02 · 2027"

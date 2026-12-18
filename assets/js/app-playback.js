@@ -249,7 +249,7 @@
     closing() {
       const cl = CFG.closing;
       const scriptHtml = cl.script
-        ? `<p${dv('P')} lang="${esc(cl.script.lang || 'en')}" class="vr-oneline font-amiri leading-[1.9] text-[#a2865c]">${esc(cl.script.text)}</p>`
+        ? `<p${dv('P')} lang="${esc(cl.script.lang || 'en')}" class="vr-closing-greeting">${esc(cl.script.text)}</p>`
         : '';
       const lineHtml = cl.line
         ? `<p${dv('P')} class="whitespace-pre-line font-pinyon text-[1.5rem] leading-[1.5] text-[#a2865c] sm:text-[1.85rem]">${esc(cl.line)}</p>`

@@ -90,6 +90,7 @@ window.VERONA_CONFIG = {
         "venue": "At Their Residence",
         "address": "H.No. 1024, Bootan Mandi, Jalandhar",
         "mapHref": "https://www.google.com/maps/search/?api=1&query=H.No.%201024%2C%20Bootan%20Mandi%2C%20Jalandhar%2C%20Punjab",
+        "peacock": "./assets/images/peacock-motif.jpg",
         "image": "./assets/images/event-chonkee.jpg",
         "startIso": "2027-02-06T11:00:00+05:30",
         "endIso": "2027-02-06T14:00:00+05:30"
@@ -107,7 +108,7 @@ window.VERONA_CONFIG = {
       },
       {
         "date": "Sunday, 7 Feb 2027",
-        "label": "Mehndi",
+        "label": "Mehandi",
         "time": "07:00 PM",
         "venue": "At Their Residence",
         "address": "H.No. 1024, Bootan Mandi, Jalandhar",
@@ -157,7 +158,7 @@ window.VERONA_CONFIG = {
   "closing": {
     "script": {
       "lang": "en",
-      "text": "Jai Bawa Ji · Pyare Guru Ji · With the Divine Blessing of Our Guruji"
+      "text": "Our Guru Ji 🙏🏼"
     },
     "line": "We look forward to celebrating with you.",
     "date": "06 – 09 · 02 · 2027"

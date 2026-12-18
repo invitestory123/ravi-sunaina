@@ -168,6 +168,7 @@
 
       const eventsHtml = cel.events.map(ev => `
         <div${dg(0.08, 0.05, 0.1)} class="vr-event-card mithril-v3-card">
+          ${ev.peacock ? `<div${dv('F')} class="vr-chonkee-peacock-stage"><span class="vr-chonkee-peacock-aura" aria-hidden="true"></span><img src="${esc(ev.peacock)}" alt="Animated Peacock Motif" loading="lazy" decoding="async" class="vr-chonkee-peacock" /></div>` : ''}
           ${ev.image ? `<div${dv('F')} class="vr-event-art-wrap"><img src="${esc(ev.image)}" alt="${esc(ev.label.replace(/\s*🙏🏼/g, ''))}" loading="lazy" decoding="async" class="vr-event-art" /></div>` : ''}
           ${ev.date ? `<p${dv('E')} class="vr-event-date">${esc(ev.date)}</p>` : ''}
           <h3${dv('P')} class="vr-event-title">${esc(ev.label)}</h3>

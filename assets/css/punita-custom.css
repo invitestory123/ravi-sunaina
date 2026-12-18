@@ -230,6 +230,41 @@ img[src*='interlude-v2'] {
 }
 
 /* Event Card Illustrations */
+.vr-chonkee-peacock-stage {
+  position: relative;
+  width: min(14.5rem, 78%);
+  margin: 0 auto 0.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.vr-chonkee-peacock-aura {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 175, 142, 0.32) 0%, rgba(156, 122, 60, 0.1) 48%, transparent 72%);
+  pointer-events: none;
+  animation: vr-halo-pulse 4.5s ease-in-out infinite;
+}
+
+@keyframes vr-peacock-dance {
+  0%   { transform: translateY(0px) rotate(0deg) scale(1); filter: drop-shadow(0 4px 10px rgba(156, 122, 60, 0.12)); }
+  35%  { transform: translateY(-7px) rotate(-1.2deg) scale(1.03); filter: drop-shadow(0 8px 16px rgba(156, 122, 60, 0.24)); }
+  70%  { transform: translateY(-3px) rotate(1.1deg) scale(1.02); filter: drop-shadow(0 6px 14px rgba(94, 106, 92, 0.2)); }
+  100% { transform: translateY(0px) rotate(0deg) scale(1); filter: drop-shadow(0 4px 10px rgba(156, 122, 60, 0.12)); }
+}
+
+.vr-chonkee-peacock {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  animation: vr-peacock-dance 6.5s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
 .vr-event-art-wrap {
   width: min(11.5rem, 62%);
   margin: 0 auto 0.85rem;
@@ -290,6 +325,8 @@ img[src*='key-v2'] {
   .mithril-v4-portrait > div[data-g] > span,
   img[src*='interlude-v2'],
   .mithril-v4-venue img[src*='venue-v2'],
+  .vr-chonkee-peacock,
+  .vr-chonkee-peacock-aura,
   .vr-event-art,
   .vr-peacock-img,
   img[src*='key-v2'] {

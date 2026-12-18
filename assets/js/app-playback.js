@@ -364,6 +364,7 @@
   const musicEl = qs('#music');
   const musicBtn = qs('#musicBtn');
   const ytId = CFG.music.youtubeId || '';
+  const ytStart = Number(CFG.music.youtubeStart) || 0;
   let ytPlayer = null;
   let ytReady = false;
   let ytPlaying = false;
@@ -384,7 +385,7 @@
     userPaused = false;
     if (!ytFailed && ytPlayer && ytReady) {
       try {
-        if (restart) ytPlayer.seekTo(0, true);
+        if (restart) ytPlayer.seekTo(ytStart, true);
         ytPlayer.unMute();
         ytPlayer.setVolume(70);
         ytPlayer.playVideo();
@@ -437,6 +438,7 @@
           disablekb: 1,
           fs: 0,
           loop: 0,
+          start: ytStart,
           modestbranding: 1,
           playsinline: 1,
           rel: 0,

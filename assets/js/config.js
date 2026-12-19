@@ -11,7 +11,6 @@ window.VERONA_CONFIG = {
     "interlude",
     "celebration",
     "peacock",
-    "gallery",
     "rsvpInfo",
     "closing"
   ],
@@ -146,13 +145,6 @@ window.VERONA_CONFIG = {
     "caption": "With grace, devotion, and boundless joy",
     "image": "./assets/images/peacock-motif.jpg"
   },
-  "gallery": {
-    "heading": "Our Moments",
-    "note": "A glimpse of our journey together",
-    "photos": [
-      { "src": "./assets/images/moment-6.jpg", "caption": "Ravi & Sunaina" }
-    ]
-  },
   "rsvpInfo": {
     "heading": "R.S.V.P.",
     "families": "Mahey Family & Kaura Family",
@@ -184,7 +176,7 @@ window.VERONA_CONFIG = {
     "heroVideo": "./assets/video/hero.mp4",
     "heroPoster": "./assets/images/hero-poster-playback-v4.jpg",
     "interlude": "./assets/images/interlude-v2.webp",
-    "portrait": "./assets/images/portrait-art.jpg",
+    "portrait": "./assets/images/couple-portrait.jpg",
     "crystals": "./assets/images/crystals-v2.webp",
     "divider": "./assets/images/divider-v2.webp",
     "peacock": "./assets/images/peacock-motif.jpg",

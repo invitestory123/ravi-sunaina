@@ -378,7 +378,7 @@ img[src*='key-v2'] {
 
 .vr-gallery-card:last-child:nth-child(odd) {
   grid-column: 1 / -1;
-  width: min(100%, 14.5rem);
+  width: min(100%, 18rem);
   justify-self: center;
 }
 

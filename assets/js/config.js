@@ -150,12 +150,7 @@ window.VERONA_CONFIG = {
     "heading": "Our Moments",
     "note": "A glimpse of our journey together",
     "photos": [
-      { "src": "./assets/images/moment-1.jpg", "caption": "Under the Royal Arch" },
-      { "src": "./assets/images/moment-2.jpg", "caption": "Golden Hour Promise" },
-      { "src": "./assets/images/moment-3.jpg", "caption": "Drawn Together" },
-      { "src": "./assets/images/moment-4.jpg", "caption": "Hand in Hand" },
-      { "src": "./assets/images/moment-5.jpg", "caption": "Forever & Always" },
-      { "src": "./assets/images/moment-6.jpg", "caption": "Royal Celebration" }
+      { "src": "./assets/images/moment-6.jpg", "caption": "Ravi & Sunaina" }
     ]
   },
   "rsvpInfo": {
